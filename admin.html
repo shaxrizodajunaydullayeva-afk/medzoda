@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MEDZODA — Administrator paneli</title>
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <aside class="admin-sidebar">
+    <a class="admin-brand" href="index.html"><span>M</span><strong>MEDZODA</strong></a>
+    <nav aria-label="Admin menyusi">
+      <button class="admin-nav active" type="button" data-section="umumiy"><span>▦</span> Umumiy ko‘rinish</button>
+      <button class="admin-nav" type="button" data-section="maqolalar"><span>◫</span> Maqolalar</button>
+      <button class="admin-nav" type="button" data-section="videolar"><span>▶</span> Videolar</button>
+      <button class="admin-nav" type="button" data-section="kasalliklar"><span>＋</span> Kasalliklar</button>
+      <button class="admin-nav" type="button" data-section="rasmlar"><span>◉</span> Rasmlar</button>
+    </nav>
+    <button class="admin-logout" id="admin-logout" type="button">← Tizimdan chiqish</button>
+  </aside>
+
+  <main class="admin-main">
+    <header class="admin-topbar">
+      <div><span>HIMOYALANGAN ADMINISTRATOR</span><h1 id="admin-page-title">Umumiy ko‘rinish</h1></div>
+      <div class="admin-profile"><span>A</span><div><strong>Administrator</strong><small>To‘liq huquqlar</small></div></div>
+    </header>
+
+    <section class="admin-content" id="admin-section">
+      <div class="admin-stats">
+        <article><span class="stat-symbol green">◫</span><div><small>Maqolalar</small><strong id="article-count">3</strong></div></article>
+        <article><span class="stat-symbol blue">▶</span><div><small>Videolar</small><strong id="video-count">1</strong></div></article>
+        <article><span class="stat-symbol orange">＋</span><div><small>Kasalliklar</small><strong id="disease-count">10</strong></div></article>
+        <article><span class="stat-symbol purple">◉</span><div><small>Tasvirlar</small><strong id="image-count">6</strong></div></article>
+      </div>
+
+      <section class="admin-panel">
+        <div class="panel-heading"><div><span>SO‘NGGI FAOLLIK</span><h2>Kontentni boshqarish</h2></div><button class="primary-action" id="open-content-modal" type="button">＋ Yangi maqola</button></div>
+        <div class="content-table" id="content-table"></div>
+      </section>
+    </section>
+  </main>
+
+  <div class="admin-modal" id="admin-content-modal" aria-hidden="true">
+    <div class="admin-modal-backdrop" data-close-content></div>
+    <section class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="content-modal-title">
+      <button class="admin-modal-close" type="button" data-close-content aria-label="Yopish">×</button>
+      <span class="admin-modal-kicker">YANGI MAZMUN</span>
+      <h2 id="content-modal-title">Maqola qo‘shish</h2>
+      <form id="content-form">
+        <label for="content-title">Sarlavha</label>
+        <input id="content-title" type="text" maxlength="120" required>
+        <label for="content-category">Kategoriya</label>
+        <select id="content-category"><option>Maqola</option><option>Video</option><option>Kasallik</option><option>Rasm</option></select>
+        <label for="content-description">Qisqa tavsif</label>
+        <textarea id="content-description" rows="5" maxlength="700" required></textarea>
+        <p class="content-error" id="content-error" role="alert"></p>
+        <button class="primary-action full" type="submit">Saqlash</button>
+      </form>
+    </section>
+  </div>
+  <div class="admin-toast" id="admin-toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
